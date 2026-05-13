@@ -1,18 +1,19 @@
 "use client"
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 
 export default function Login() {
      const router = useRouter();
-
+    const [message, setmessage] = useState("");
     async function handleSubmit(e:any){
            
 
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget)
-        const name = formData.get("name")
+        const name = formData.get("email")
         const password = formData.get("password")
         console.log(name)
 
@@ -22,14 +23,16 @@ export default function Login() {
             },
 
             body:JSON.stringify({
-                name:name,
-                age:password,
-            })    ,       
+                email: name,
+                password:password,
+            }),       
     }
+
 )
-      if(res.ok){
-        router.push("/backend")
-        }  
+   if(res.ok){
+    const final = await res.text()
+    setmessage(final)
+   }  
 
 }
 
@@ -39,10 +42,11 @@ export default function Login() {
                 <h2>Login</h2>
 
                 <form onSubmit={handleSubmit}>
-                    <input type="text" placeholder="Username" name = "name"/>
-                    <input type="number" placeholder="age" name = "password"/>
+                    <input type="email" placeholder="Username" name = "email"/>
+                    <input type="password" placeholder="age" name = "password"/>
                     <button type="submit">Login</button>
                 </form>
+                <h1>{message}</h1>
             </div>
 
             <style jsx>{`

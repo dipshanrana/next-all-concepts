@@ -24,6 +24,7 @@ export default function page(){
 
         if(password !== confirmPassword){
             setError("Passwords do not match")
+            return;
         }
         else{
             setError("")
@@ -73,7 +74,10 @@ export default function page(){
           <label>Confirm Password</label>
           <input type="password" name="confirm-password" placeholder="Confirm password" />
         </div>
-
+        <div>
+          <label>Confirm password 2</label>
+          <input type="text" name="confirm-password2" placeholder="please reconfirm your password" />
+        </div>
         <button  type="submit">Register</button>
 
         {error && <p style = {{color:"red"}}>{error}</p>}
